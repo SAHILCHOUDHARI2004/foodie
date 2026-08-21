@@ -1,0 +1,67 @@
+version: "3.9"
+
+services:
+  # ---------------- Next.js apps (real servers) ----------------
+  admin:
+    build:
+      context: ./enatega-multivendor-admin
+      dockerfile: Dockerfile
+      args:
+        ENV_FILE: .env.dev
+    container_name: enatega-admin
+    ports:
+      - "3001:3000"
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ./enatega-multivendor-web
+      dockerfile: Dockerfile
+      args:
+        ENV_FILE: .env.dev
+    container_name: enatega-web
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+
+  # ---------------- Expo/React Native dev servers ----------------
+  # These run the Metro bundler only (for use with Expo Go / an emulator on
+  # your host). They do not produce installable app binaries.
+  customer-app:
+    build:
+      context: ./enatega-multivendor-app
+      dockerfile: Dockerfile
+    container_name: enatega-customer-app
+    ports:
+      - "8081:8081"
+      - "19000:19000"
+      - "19001:19001"
+      - "19002:19002"
+    stdin_open: true
+    tty: true
+
+  rider-app:
+    build:
+      context: ./enatega-multivendor-rider
+      dockerfile: Dockerfile
+    container_name: enatega-rider-app
+    ports:
+      - "8082:8081"
+      - "19010:19000"
+      - "19011:19001"
+      - "19012:19002"
+    stdin_open: true
+    tty: true
+
+  store-app:
+    build:
+      context: ./enatega-multivendor-store
+      dockerfile: Dockerfile
+    container_name: enatega-store-app
+    ports:
+      - "8083:8081"
+      - "19020:19000"
+      - "19021:19001"
+      - "19022:19002"
+    stdin_open: true
+    tty: true

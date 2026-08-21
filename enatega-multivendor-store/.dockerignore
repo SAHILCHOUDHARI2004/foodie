@@ -1,0 +1,16 @@
+node_modules
+.next
+.expo
+.git
+.gitignore
+npm-debug.log
+Dockerfile
+.dockerignore
+.env
+.env.local
+android
+ios
+*.log
+coverage
+cypress/screenshots
+cypress/videos
