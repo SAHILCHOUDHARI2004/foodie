@@ -3,9 +3,15 @@ FROM node:20-alpine AS base
 WORKDIR /app
 
 # ---- Dependencies ----
+# ---- Dependencies ----
 FROM base AS deps
 COPY package.json package-lock.json ./
-RUN npm ci
+# Skip Cypress's binary download (not needed to build/run the app, and its
+# postinstall download can fail in restricted/corporate networks).
+# NOTE: devDependencies (typescript, tailwind, postcss, eslint) are kept —
+# Next.js needs them during `npm run build`.
+ENV CYPRESS_INSTALL_BINARY=0
+RUN npm install
 
 # ---- Build ----
 FROM base AS builder

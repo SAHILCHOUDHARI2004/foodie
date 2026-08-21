@@ -3,8 +3,12 @@ FROM node:20-alpine AS base
 WORKDIR /app
 
 # ---- Dependencies ----
+# ---- Dependencies ----
 FROM base AS deps
 COPY package.json package-lock.json ./
+# Skip Cypress's binary download (not needed to build/run the app, and its
+# postinstall download can fail in restricted/corporate networks).
+ENV CYPRESS_INSTALL_BINARY=0
 RUN npm ci
 
 # ---- Build ----
